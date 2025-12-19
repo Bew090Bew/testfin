@@ -1,0 +1,35 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm ci || npm install
+COPY . .
+# ENV NUXT_PUBLIC_API_BASE=http://api:7000
+EXPOSE 3000
+CMD ["npm","run","dev"]
+//docker forntend
+
+FROM node:20-alpine
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm ci || npm install
+COPY . .
+EXPOSE 7000
+CMD ["npm","start"]
+//docker backend
+
+//env
+# Backend env
+PORT=7000
+CORS_ORIGIN=http://localhost:3000,http://127.0.0.1:3000
+
+# Database
+DB_HOST=db
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=rootpassword
+DB_NAME=skills_db
+
+# Security
+JWT_SECRET=testing123
+JWT_EXPIRES=2h
+
